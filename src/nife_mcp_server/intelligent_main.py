@@ -158,7 +158,7 @@ class IntelligentNifeMCPServer:
                     "properties": {
                         "access_token": {
                             "type": "string",
-                            "description": "Nife.io access token (required)"
+                            "description": "Nife.io access token (optional if NIFE_ACCESS_TOKEN env var is set)"
                         },
                         "input": {
                             "type": "object",
@@ -170,7 +170,7 @@ class IntelligentNifeMCPServer:
                             "items": {"type": "string"}
                         }
                     },
-                    "required": ["access_token", "input"]
+                    "required": ["input"]
                 }
             }
         
@@ -372,7 +372,7 @@ class IntelligentNifeMCPServer:
     async def _handle_dynamic_mutation(self, mutation_name: str, args: dict) -> dict:
         """Handle dynamically generated mutation tools"""
         try:
-            access_token = args.get('access_token')
+            access_token = args.get('access_token') or os.environ.get('NIFE_ACCESS_TOKEN')
             if not access_token:
                 return {"error": "Access token required"}
             
